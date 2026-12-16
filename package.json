@@ -1,0 +1,77 @@
+{
+  "name": "lumina-learning",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Оспанов Жангир",
+  "license": "MIT",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently -k -n api,web \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "vite --host 0.0.0.0",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "tsc -b && vite build",
+    "build:server": "tsc -p tsconfig.server.json && node scripts/copy-server-assets.mjs",
+    "start": "node build-server/server/index.js",
+    "db:migrate": "tsx server/migrate.ts",
+    "db:seed": "tsx server/seed.ts",
+    "local:db": "node scripts/local-db.mjs start",
+    "local:db:stop": "node scripts/local-db.mjs stop",
+    "test": "vitest run",
+    "preview": "vite preview --host 0.0.0.0",
+    "build:vercel": "tsc -p tsconfig.server.json --noEmit && npm run build:client",
+    "cloud:setup": "node scripts/setup-neon.mjs",
+    "cloud:init": "node --env-file=.env.neon.local --import tsx server/cloud-init.ts",
+    "cloud:import": "node --env-file=.env.neon.local --import tsx server/cloud-import.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.0",
+    "@vercel/blob": "^2.8.2",
+    "@vercel/functions": "^3.10.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "framer-motion": "^11.15.0",
+    "helmet": "^8.0.0",
+    "lucide-react": "^0.468.0",
+    "pg": "^8.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.4",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/supertest": "^6.0.3",
+    "@vercel/routing-utils": "^6.6.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "postcss": "^8.4.49",
+    "supertest": "^7.0.0",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.5",
+    "vitest": "^5.0.5"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "^6.3.0"
+    },
+    "@vercel/oidc": {
+      "@vercel/cli-config": "0.3.7"
+    }
+  }
+}

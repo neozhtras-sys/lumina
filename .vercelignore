@@ -1,0 +1,11 @@
+.env
+.env.*
+.runtime
+.git
+node_modules
+build-server
+dist
+docs/demo
+tests
+coverage
+*.zip

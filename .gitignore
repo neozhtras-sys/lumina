@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+test-results/
+.npm-cache/
+build-server/
+.env
+.env.*
+!.env.example
+.runtime/
+coverage/
+.vercel/
+
+# Локальный override портов Docker (у каждой машины свои значения)
+compose.override.yaml

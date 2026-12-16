@@ -1,0 +1,12 @@
+node_modules
+dist
+build-server
+.git
+.env
+.env.*
+.runtime
+.npm-cache
+test-results
+coverage
+*.zip
+*.tar.gz
